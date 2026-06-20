@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrace — Your Carbon Footprint, Demystified</title>
+  <meta name="description" content="Understand, track, and reduce your personal carbon footprint through simple daily actions and AI-powered personalized insights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero" role="banner">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="logo">🌿 EcoTrace</div>
+      <ul class="nav-links">
+        <li><a href="#tracker">Track</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a href="#actions">Actions</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <button class="nav-cta" onclick="document.getElementById('tracker').scrollIntoView({behavior:'smooth'})">Get Started</button>
+    </nav>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Carbon Awareness Platform</div>
+      <h1 class="hero-headline">Every kg<br>tells a story.</h1>
+      <p class="hero-sub">See exactly where your daily choices add up to carbon — and discover the small swaps that make the biggest difference.</p>
+      <div class="hero-stats" aria-label="Key carbon statistics">
+        <div class="stat">
+          <span class="stat-num" data-target="4.7">0</span><span class="stat-unit">T</span>
+          <span class="stat-label">avg annual CO₂ per Indian</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="6.8">0</span><span class="stat-unit">T</span>
+          <span class="stat-label">global average target by 2030</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="2.0">0</span><span class="stat-unit">T</span>
+          <span class="stat-label">Paris Agreement goal per person</span>
+        </div>
+      </div>
+      <button class="hero-btn" onclick="document.getElementById('tracker').scrollIntoView({behavior:'smooth'})">
+        Calculate my footprint →
+      </button>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <canvas id="heroCanvas" width="420" height="420"></canvas>
+    </div>
+  </header>
+
+  <!-- TRACKER -->
+  <section id="tracker" class="section tracker-section" aria-labelledby="tracker-heading">
+    <div class="container">
+      <div class="section-eyebrow">Step 1</div>
+      <h2 id="tracker-heading">What does your day look like?</h2>
+      <p class="section-sub">Adjust each slider to match your typical activity. Your total updates instantly.</p>
+
+      <div class="tracker-grid">
+        <div class="sliders-panel" role="group" aria-label="Daily activity inputs">
+
+          <div class="slider-group" data-category="transport">
+            <div class="slider-header">
+              <span class="slider-icon" aria-hidden="true">🚗</span>
+              <label for="s-drive" class="slider-label-text">Driving distance</label>
+              <span class="slider-value" id="v-drive" aria-live="polite">30 km</span>
+            </div>
+            <input type="range" id="s-drive" class="eco-slider" min="0" max="200" step="1" value="30"
+              aria-label="Driving distance in kilometres" oninput="updateTracker()" />
+            <div class="slider-scale"><span>0 km</span><span>100 km</span><span>200 km</span></div>
+          </div>
+
+          <div class="slider-group" data-category="transport">
+            <div class="slider-header">
+              <span class="slider-icon" aria-hidden="true">✈️</span>
+              <label for="s-flight" class="slider-label-text">Flight hours today</label>
+              <span class="slider-value" id="v-flight" aria-live="polite">0 hrs</span>
+            </div>
+            <input type="range" id="s-flight" class="eco-slider" min="0" max="24" step="1" value="0"
+              aria-label="Flight hours today" oninput="updateTracker()" />
+            <div class="slider-scale"><span>0</span><span>12 hrs</span><span>24 hrs</span></div>
+          </div>
+
+          <div class="slider-group" data-category="food">
+            <div class="slider-header">
+              <span class="slider-icon" aria-hidden="true">🍖</span>
+              <label for="s-meat" class="slider-label-text">Meat-based meals</label>
+              <span class="slider-value" id="v-meat" aria-live="polite">2 meals</span>
+            </div>
+            <input type="range" id="s-meat" class="eco-slider" min="0" max="5" step="1" value="2"
+              aria-label="Number of meat-based meals today" oninput="updateTracker()" />
+            <div class="slider-scale"><span>0</span><span>2-3</span><span>5</span></div>
+          </div>
+
+          <div class="slider-group" data-category="energy">
+            <div class="slider-header">
+              <span class="slider-icon" aria-hidden="true">⚡</span>
+              <label for="s-energy" class="slider-label-text">Home energy usage</label>
+              <span class="slider-value" id="v-energy" aria-live="polite">18 kWh</span>
+            </div>
+            <input type="range" id="s-energy" class="eco-slider" min="0" max="100" step="1" value="18"
+              aria-label="Home energy usage in kilowatt hours" oninput="updateTracker()" />
+            <div class="slider-scale"><span>0 kWh</span><span>50 kWh</span><span>100 kWh</span></div>
+          </div>
+
+          <div class="slider-group" data-category="shopping">
+            <div class="slider-header">
+              <span class="slider-icon" aria-hidden="true">🛍️</span>
+              <label for="s-shop" class="slider-label-text">Shopping spend</label>
+              <span class="slider-value" id="v-shop" aria-live="polite">₹300</span>
+            </div>
+            <input type="range" id="s-shop" class="eco-slider" min="0" max="50" step="1" value="3"
+              aria-label="Shopping spend in hundreds of rupees" oninput="updateTracker()" />
+            <div class="slider-scale"><span>₹0</span><span>₹2,500</span><span>₹5,000</span></div>
+          </div>
+
+        </div>
+
+        <div class="result-panel" aria-label="Carbon footprint results">
+          <div class="total-display">
+            <div class="total-label">Today's footprint</div>
+            <div class="total-number" id="total-kg" aria-live="polite" aria-atomic="true">12.4</div>
+            <div class="total-unit">kg CO₂</div>
+          </div>
+
+          <div class="gauge-wrap" aria-hidden="true">
+            <canvas id="gaugeCanvas" width="280" height="160"></canvas>
+            <div class="gauge-label-min">Low</div>
+            <div class="gauge-label-max">High</div>
+          </div>
+
+          <div class="comparison-bar-list" role="list" aria-label="Emissions by category">
+            <div class="cbar-item" role="listitem">
+              <span class="cbar-icon" aria-hidden="true">🚗</span>
+              <div class="cbar-track" role="progressbar" aria-label="Transport emissions">
+                <div class="cbar-fill transport" id="bar-transport" style="width:0%"></div>
+              </div>
+              <span class="cbar-val" id="val-transport" aria-live="polite">0 kg</span>
+            </div>
+            <div class="cbar-item" role="listitem">
+              <span class="cbar-icon" aria-hidden="true">🍖</span>
+              <div class="cbar-track" role="progressbar" aria-label="Food emissions">
+                <div class="cbar-fill food" id="bar-food" style="width:0%"></div>
+              </div>
+              <span class="cbar-val" id="val-food" aria-live="polite">0 kg</span>
+            </div>
+            <div class="cbar-item" role="listitem">
+              <span class="cbar-icon" aria-hidden="true">⚡</span>
+              <div class="cbar-track" role="progressbar" aria-label="Energy emissions">
+                <div class="cbar-fill energy" id="bar-energy" style="width:0%"></div>
+              </div>
+              <span class="cbar-val" id="val-energy" aria-live="polite">0 kg</span>
+            </div>
+            <div class="cbar-item" role="listitem">
+              <span class="cbar-icon" aria-hidden="true">🛍️</span>
+              <div class="cbar-track" role="progressbar" aria-label="Shopping emissions">
+                <div class="cbar-fill shopping" id="bar-shopping" style="width:0%"></div>
+              </div>
+              <span class="cbar-val" id="val-shopping" aria-live="polite">0 kg</span>
+            </div>
+          </div>
+
+          <div class="benchmarks" role="list" aria-label="Comparison benchmarks">
+            <div class="benchmark" role="listitem">
+              <span class="bm-flag">🇮🇳</span>
+              <span class="bm-label">India avg/day</span>
+              <span class="bm-val">~5 kg</span>
+            </div>
+            <div class="benchmark" role="listitem">
+              <span class="bm-flag">🌍</span>
+              <span class="bm-label">Global avg/day</span>
+              <span class="bm-val">~13 kg</span>
+            </div>
+            <div class="benchmark target" role="listitem">
+              <span class="bm-flag">🎯</span>
+              <span class="bm-label">Paris target/day</span>
+              <span class="bm-val">~5.5 kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEEKLY INSIGHTS -->
+  <section id="insights" class="section insights-section" aria-labelledby="insights-heading">
+    <div class="container">
+      <div class="section-eyebrow">Step 2</div>
+      <h2 id="insights-heading">Spot patterns in your week</h2>
+      <p class="section-sub">Small changes compound. See where your emissions spike — and why.</p>
+
+      <div class="insights-grid">
+        <div class="week-chart-panel">
+          <div class="week-header">
+            <h3>This week</h3>
+            <div class="week-total" aria-live="polite">68.4 kg total</div>
+          </div>
+          <div class="chart-wrap" role="img" aria-label="Weekly emissions chart showing daily CO2 in kilograms from Monday to Sunday">
+            <canvas id="weekChart" height="220"></canvas>
+          </div>
+          <div class="chart-legend" aria-label="Chart color legend">
+            <span class="legend-dot good" aria-label="Below target"></span><span>Below target</span>
+            <span class="legend-dot bad" aria-label="Above target"></span><span>Above target</span>
+          </div>
+        </div>
+
+        <div class="insight-cards" aria-label="Personalized insights">
+          <article class="insight-card good" aria-label="Positive insight">
+            <div class="insight-icon" aria-hidden="true">📉</div>
+            <h4>Tuesday was your greenest day</h4>
+            <p>You skipped the car, had one plant-based meal, and kept energy low. That's 8 kg — 38% below your weekly average. Repeat this pattern on Wednesdays.</p>
+            <div class="insight-saving">Save ~30 kg/month</div>
+          </article>
+
+          <article class="insight-card warn" aria-label="Warning insight">
+            <div class="insight-icon" aria-hidden="true">🚗</div>
+            <h4>Driving is 48% of your footprint</h4>
+            <p>Two car trips per week swapped to metro or cycling could cut your monthly total by 12 kg — the equivalent of planting 2 trees.</p>
+            <div class="insight-saving">Save ~12 kg/month</div>
+          </article>
+
+          <article class="insight-card alert" aria-label="Alert insight">
+            <div class="insight-icon" aria-hidden="true">📅</div>
+            <h4>Weekends spike 40% higher</h4>
+            <p>Saturday shopping and meat-heavy meals are the main culprits. Planning ahead — a plant-based Sunday, consolidated errands — smooths the curve.</p>
+            <div class="insight-saving">Save ~18 kg/month</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="monthly-projection" aria-label="Monthly and annual projections">
+        <div class="projection-item">
+          <div class="proj-val" id="proj-month">372</div>
+          <div class="proj-label">kg CO₂ / month at this rate</div>
+        </div>
+        <div class="projection-arrow" aria-hidden="true">→</div>
+        <div class="projection-item">
+          <div class="proj-val" id="proj-year">4.5</div>
+          <div class="proj-label">tonnes CO₂ / year</div>
+        </div>
+        <div class="projection-arrow" aria-hidden="true">→</div>
+        <div class="projection-item highlight">
+          <div class="proj-val">2.0 T</div>
+          <div class="proj-label">Paris Agreement goal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIONS -->
+  <section id="actions" class="section actions-section" aria-labelledby="actions-heading">
+    <div class="container">
+      <div class="section-eyebrow">Step 3</div>
+      <h2 id="actions-heading">Actions that actually move the needle</h2>
+      <p class="section-sub">Ranked by impact. Tap what you've done today — your saved total updates live.</p>
+
+      <div class="saved-banner" aria-live="polite" aria-atomic="true">
+        <span class="saved-label">Saved today</span>
+        <span class="saved-kg" id="saved-display">0.0 kg CO₂</span>
+        <span class="saved-equiv" id="saved-equiv">Keep going →</span>
+      </div>
+
+      <div class="actions-grid" role="list" aria-label="Carbon reduction actions">
+
+        <button class="action-card" role="listitem" data-saving="2.1" aria-pressed="false" onclick="toggleAction(this)">
+          <div class="ac-rank" aria-label="Rank 1">1</div>
+          <div class="ac-icon" aria-hidden="true">🚌</div>
+          <div class="ac-body">
+            <h4 class="ac-title">Take public transit</h4>
+            <p class="ac-desc">Metro or bus for your commute instead of a car</p>
+            <div class="ac-impact-bar" aria-label="Impact level: high">
+              <div class="impact-fill" style="width:85%"></div>
+            </div>
+          </div>
+          <div class="ac-save" aria-label="Saves 2.1 kilograms CO2">−2.1 kg</div>
+          <div class="ac-check" aria-hidden="true">✓</div>
+        </button>
+
+        <button class="action-card" role="listitem" data-saving="1.8" aria-pressed="false" onclick="toggleAction(this)">
+          <div class="ac-rank" aria-label="Rank 2">2</div>
+          <div class="ac-icon" aria-hidden="true">🥗</div>
+          <div class="ac-body">
+            <h4 class="ac-title">Eat plant-based today</h4>
+            <p class="ac-desc">Replace one or more meat meals with vegetarian</p>
+            <div class="ac-impact-bar" aria-label="Impact level: high">
+              <div class="impact-fill" style="width:72%"></div>
+            </div>
+          </div>
+          <div class="ac-save" aria-label="Saves 1.8 kilograms CO2">−1.8 kg</div>
+          <div class="ac-check" aria-hidden="true">✓</div>
+        </button>
+
+        <button class="action-card" role="listitem" data-saving="1.2" aria-pressed="false" onclick="toggleAction(this)">
+          <div class="ac-rank" aria-label="Rank 3">3</div>
+          <div class="ac-icon" aria-hidden="true">👕</div>
+          <div class="ac-body">
+            <h4 class="ac-title">Air-dry your laundry</h4>
+            <p class="ac-desc">Skip the dryer for one full load</p>
+            <div class="ac-impact-bar" aria-label="Impact level: medium">
+              <div class="impact-fill" style="width:48%"></div>
+            </div>
+          </div>
+          <div class="ac-save" aria-label="Saves 1.2 kilograms CO2">−1.2 kg</div>
+          <div class="ac-check" aria-hidden="true">✓</div>
+        </button>
+
+        <button class="action-card" role="listitem" data-saving="0.8" aria-pressed="false" onclick="toggleAction(this)">
+          <div class="ac-rank" aria-label="Rank 4">4</div>
+          <div class="ac-icon" aria-hidden="true">🚲</div>
+          <div class="ac-body">
+            <h4 class="ac-title">Walk or cycle a short trip</h4>
+            <p class="ac-desc">Any trip under 3 km counts</p>
+            <div class="ac-impact-bar" aria-label="Impact level: medium">
+              <div class="impact-fill" style="width:32%"></div>
+            </div>
+          </div>
+          <div class="ac-save" aria-label="Saves 0.8 kilograms CO2">−0.8 kg</div>
+          <div class="ac-check" aria-hidden="true">✓</div>
+        </button>
+
+        <button class="action-card" role="listitem" data-saving="0.6" aria-pressed="false" onclick="toggleAction(this)">
+          <div class="ac-rank" aria-label="Rank 5">5</div>
+          <div class="ac-icon" aria-hidden="true">❄️</div>
+          <div class="ac-body">
+            <h4 class="ac-title">Raise AC by 2°C</h4>
+            <p class="ac-desc">Set to 26°C instead of 24°C — barely noticeable</p>
+            <div class="ac-impact-bar" aria-label="Impact level: low-medium">
+              <div class="impact-fill" style="width:24%"></div>
+            </div>
+          </div>
+          <div class="ac-save" aria-label="Saves 0.6 kilograms CO2">−0.6 kg</div>
+          <div class="ac-check" aria-hidden="true">✓</div>
+        </button>
+
+        <button class="action-card" role="listitem" data-saving="0.4" aria-pressed="false" onclick="toggleAction(this)">
+          <div class="ac-rank" aria-label="Rank 6">6</div>
+          <div class="ac-icon" aria-hidden="true">🔌</div>
+          <div class="ac-body">
+            <h4 class="ac-title">Unplug idle devices</h4>
+            <p class="ac-desc">Chargers, TVs on standby, routers overnight</p>
+            <div class="ac-impact-bar" aria-label="Impact level: low">
+              <div class="impact-fill" style="width:16%"></div>
+            </div>
+          </div>
+          <div class="ac-save" aria-label="Saves 0.4 kilograms CO2">−0.4 kg</div>
+          <div class="ac-check" aria-hidden="true">✓</div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / METHODOLOGY -->
+  <section id="about" class="section about-section" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="section-eyebrow">Methodology</div>
+      <h2 id="about-heading">How we calculate your footprint</h2>
+      <div class="methodology-grid" role="list">
+        <div class="method-item" role="listitem">
+          <div class="method-icon" aria-hidden="true">🚗</div>
+          <h4>Transport</h4>
+          <p>Car: 0.21 kg CO₂/km (avg Indian petrol car). Flight: 0.255 kg CO₂/passenger-km. Sources: IPCC, MoRTH India 2023.</p>
+        </div>
+        <div class="method-item" role="listitem">
+          <div class="method-icon" aria-hidden="true">🍖</div>
+          <h4>Food</h4>
+          <p>Beef meal: ~6 kg CO₂. Mixed meat meal: ~3.3 kg CO₂. Plant-based: ~0.5 kg CO₂. Source: Poore & Nemecek, Science 2018.</p>
+        </div>
+        <div class="method-item" role="listitem">
+          <div class="method-icon" aria-hidden="true">⚡</div>
+          <h4>Energy</h4>
+          <p>India grid emission factor: 0.716 kg CO₂/kWh (CEA 2024). Average household uses 15–25 kWh/day.</p>
+        </div>
+        <div class="method-item" role="listitem">
+          <div class="method-icon" aria-hidden="true">🛍️</div>
+          <h4>Shopping</h4>
+          <p>Lifecycle emissions of consumer goods: ~0.4 kg CO₂ per ₹100 spent (approx., based on global embodied carbon averages).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">🌿 EcoTrace</div>
+      <p class="footer-tagline">Built for Challenge 3 — Carbon Footprint Awareness Platform</p>
+      <p class="footer-note">Emission factors sourced from IPCC, CEA India, Poore &amp; Nemecek (2018), MoRTH India. For educational purposes.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
